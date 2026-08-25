@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Календарь и домашние задания | Онлайн-Школа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="calendar-page-wrapper">
+
+    <!-- Шапка страницы календаря -->
+    <header class="calendar-header">
+      <div class="calendar-header__left">
+        <h1 class="calendar-header__title">Календарь заданий</h1>
+        <p class="calendar-header__subtitle">Сентябрь 2026 • Учебное расписание и домашние задания</p>
+      </div>
+
+      <div class="calendar-header__controls">
+        <button type="button" class="calendar-header__btn" aria-label="Предыдущий месяц" title="Предыдущий месяц">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <span class="calendar-header__month-label">Сентябрь 2026</span>
+
+        <button type="button" class="calendar-header__btn" aria-label="Следующий месяц" title="Следующий месяц">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        <button type="button" class="calendar-header__btn calendar-header__btn--today">
+          Сегодня
+        </button>
+      </div>
+    </header>
+
+    <!-- Сетка дней: карточки ровно 300x300 px -->
+    <div class="calendar-grid">
+
+      <!-- 1 Сентября (Вторник) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">1</span>
+            <span class="calendar-day__weekday">Вт</span>
+          </div>
+          <span class="calendar-day__badge">День знаний</span>
+        </div>
+        <div class="calendar-day__empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <span>Праздничная линейка</span>
+        </div>
+      </div>
+
+      <!-- 2 Сентября (Среда) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">2</span>
+            <span class="calendar-day__weekday">Ср</span>
+          </div>
+          <span class="calendar-day__badge">2 ДЗ</span>
+        </div>
+        <div class="calendar-day__tasks">
+          <a href="#" class="task-item task-item--math">
+            <div class="task-item__header">
+              <span class="task-item__subject">Математика</span>
+              <span class="task-item__time">до 18:00</span>
+            </div>
+            <p class="task-item__title">Повторение: № 12, 15, 18 (стр. 6)</p>
+          </a>
+
+          <a href="#" class="task-item task-item--rus">
+            <div class="task-item__header">
+              <span class="task-item__subject">Русский язык</span>
+              <span class="task-item__time">до 20:00</span>
+            </div>
+            <p class="task-item__title">Упражнение 4 (разобрать состав слов)</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Сентября (Четверг) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">3</span>
+            <span class="calendar-day__weekday">Чт</span>
+          </div>
+          <span class="calendar-day__badge">1 ДЗ</span>
+        </div>
+        <div class="calendar-day__tasks">
+          <a href="#" class="task-item task-item--physics">
+            <div class="task-item__header">
+              <span class="task-item__subject">Физика</span>
+              <span class="task-item__time">до 19:00</span>
+            </div>
+            <p class="task-item__title">§ 1: Прочитать введение, ответить на вопросы 1–4</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Сентября (Пятница) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">4</span>
+            <span class="calendar-day__weekday">Пт</span>
+          </div>
+          <span class="calendar-day__badge">3 ДЗ</span>
+        </div>
+        <div class="calendar-day__tasks">
+          <a href="#" class="task-item task-item--it">
+            <div class="task-item__header">
+              <span class="task-item__subject">Информатика</span>
+              <span class="task-item__time">до 17:00</span>
+            </div>
+            <p class="task-item__title">Написать скрипт на Python: вычисление корней уравнения</p>
+          </a>
+
+          <a href="#" class="task-item task-item--eng">
+            <div class="task-item__header">
+              <span class="task-item__subject">Английский</span>
+              <span class="task-item__time">до 18:30</span>
+            </div>
+            <p class="task-item__title">Unit 1: Ex. 3, 5 (Vocabulary test prep)</p>
+          </a>
+
+          <a href="#" class="task-item task-item--lit">
+            <div class="task-item__header">
+              <span class="task-item__subject">Литература</span>
+              <span class="task-item__time">до 21:00</span>
+            </div>
+            <p class="task-item__title">Прочитать 1–2 главы «Отцы и дети»</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5 Сентября (Суббота) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">5</span>
+            <span class="calendar-day__weekday calendar-day__weekday--weekend">Сб</span>
+          </div>
+        </div>
+        <div class="calendar-day__empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <span>Выходной день</span>
+        </div>
+      </div>
+
+      <!-- 6 Сентября (Воскресенье) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">6</span>
+            <span class="calendar-day__weekday calendar-day__weekday--weekend">Вс</span>
+          </div>
+        </div>
+        <div class="calendar-day__empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <span>Выходной день</span>
+        </div>
+      </div>
+
+      <!-- 7 Сентября (Понедельник) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">7</span>
+            <span class="calendar-day__weekday">Пн</span>
+          </div>
+          <span class="calendar-day__badge">2 ДЗ</span>
+        </div>
+        <div class="calendar-day__tasks">
+          <a href="#" class="task-item task-item--math">
+            <div class="task-item__header">
+              <span class="task-item__subject">Алгебра</span>
+              <span class="task-item__time">до 17:00</span>
+            </div>
+            <p class="task-item__title">Тема: Квадратные уравнения. Стр. 14, № 34 (а, б, в)</p>
+          </a>
+
+          <a href="#" class="task-item task-item--chem">
+            <div class="task-item__header">
+              <span class="task-item__subject">Химия</span>
+              <span class="task-item__time">до 19:00</span>
+            </div>
+            <p class="task-item__title">Уравнять химические реакции из рабочей тетради</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 8 Сентября (Вторник) - СЕГОДНЯ -->
+      <div class="calendar-day calendar-day--today">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">8</span>
+            <span class="calendar-day__weekday">Вт</span>
+          </div>
+          <span class="calendar-day__badge calendar-day__badge--today">Сегодня</span>
+        </div>
+        <div class="calendar-day__tasks">
+          <a href="#" class="task-item task-item--geom">
+            <div class="task-item__header">
+              <span class="task-item__subject">Геометрия</span>
+              <span class="task-item__time">до 16:30</span>
+            </div>
+            <p class="task-item__title">Теорема Пифагора: доказать в тетради + № 55</p>
+          </a>
+
+          <a href="#" class="task-item task-item--hist">
+            <div class="task-item__header">
+              <span class="task-item__subject">История</span>
+              <span class="task-item__time">до 19:00</span>
+            </div>
+            <p class="task-item__title">Конспект: «Реформы Петра I», составить хронологическую таблицу</p>
+          </a>
+
+          <a href="#" class="task-item task-item--bio">
+            <div class="task-item__header">
+              <span class="task-item__subject">Биология</span>
+              <span class="task-item__time">до 20:00</span>
+            </div>
+            <p class="task-item__title">Строение растительной клетки (схема в тетради)</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 9 Сентября (Среда) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">9</span>
+            <span class="calendar-day__weekday">Ср</span>
+          </div>
+          <span class="calendar-day__badge">1 ДЗ</span>
+        </div>
+        <div class="calendar-day__tasks">
+          <a href="#" class="task-item task-item--rus">
+            <div class="task-item__header">
+              <span class="task-item__subject">Русский язык</span>
+              <span class="task-item__time">до 18:00</span>
+            </div>
+            <p class="task-item__title">Написать сочинение-рассуждение на тему «Сила слова»</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 10 Сентября (Четверг) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">10</span>
+            <span class="calendar-day__weekday">Чт</span>
+          </div>
+          <span class="calendar-day__badge">2 ДЗ</span>
+        </div>
+        <div class="calendar-day__tasks">
+          <a href="#" class="task-item task-item--physics">
+            <div class="task-item__header">
+              <span class="task-item__subject">Физика</span>
+              <span class="task-item__time">до 17:00</span>
+            </div>
+            <p class="task-item__title">Задачи на прямолинейное движение (№ 2.1–2.4)</p>
+          </a>
+
+          <a href="#" class="task-item task-item--eng">
+            <div class="task-item__header">
+              <span class="task-item__subject">Английский</span>
+              <span class="task-item__time">до 19:30</span>
+            </div>
+            <p class="task-item__title">Read article on page 24, answer comprehension questions</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 11 Сентября (Пятница) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">11</span>
+            <span class="calendar-day__weekday">Пт</span>
+          </div>
+          <span class="calendar-day__badge">1 ДЗ</span>
+        </div>
+        <div class="calendar-day__tasks">
+          <a href="#" class="task-item task-item--it">
+            <div class="task-item__header">
+              <span class="task-item__subject">Информатика</span>
+              <span class="task-item__time">до 18:00</span>
+            </div>
+            <p class="task-item__title">Презентация на тему «История развития ЭВМ» (5–7 слайдов)</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 12 Сентября (Суббота) -->
+      <div class="calendar-day">
+        <div class="calendar-day__header">
+          <div class="calendar-day__date-group">
+            <span class="calendar-day__number">12</span>
+            <span class="calendar-day__weekday calendar-day__weekday--weekend">Сб</span>
+          </div>
+        </div>
+        <div class="calendar-day__empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <span>Выходной день</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+
+</html>

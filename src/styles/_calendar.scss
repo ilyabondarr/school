@@ -1,0 +1,400 @@
+// ==========================================================================
+// СТИЛИ СТРАНИЦЫ КАЛЕНДАРЯ И ДОМАШНИХ ЗАДАНИЙ (300x300px карточки)
+// ==========================================================================
+
+@use "variables" as *;
+
+.calendar-page-wrapper {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+
+  @media (max-width: 768px) {
+    padding: 20px 16px 40px;
+  }
+}
+
+// Шапка календаря и навигация по месяцу
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__title {
+    font-size: 2.25rem; // 36px
+    font-weight: 800;
+    color: $color-text;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+
+    @media (max-width: 600px) {
+      font-size: 1.75rem;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.0625rem;
+    color: $color-text-muted;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: $color-card;
+    border: 1.5px solid $color-border;
+    border-radius: 18px;
+    padding: 6px 10px;
+    box-shadow: 0 4px 12px rgba(20, 33, 61, 0.03);
+  }
+
+  &__month-label {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: $color-text;
+    min-width: 150px;
+    text-align: center;
+    user-select: none;
+  }
+
+  &__btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    color: $color-text-muted;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      background-color: rgba(131, 152, 202, 0.14);
+      color: $color-primary;
+    }
+
+    &--today {
+      width: auto;
+      padding: 0 14px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: $color-primary;
+      background-color: rgba(131, 152, 202, 0.12);
+
+      &:hover {
+        background-color: $color-primary;
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+// Сетка дней календаря: каждый день строго 300px на 300px
+.calendar-grid {
+  display: grid;
+  flex-wrap: wrap;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-rows: repeat(auto-fit, minmax(300px, 373px));
+  gap: 20px;
+  width: 100%;
+  justify-content: flex-start;
+
+  @media (max-width: 660px) {
+    justify-content: center;
+  }
+}
+
+// Карточка дня (ровно 300x300 px)
+.calendar-day {
+  background-color: $color-card;
+  border: 1.5px solid $color-border;
+  border-radius: 22px;
+  padding: 16px;
+  max-height: 373px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(20, 33, 61, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow-x: auto;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(20, 33, 61, 0.07);
+    border-color: rgba($color-primary, 0.5);
+  }
+
+  // Другой месяц (прошлый/следующий)
+  &--other-month {
+    background-color: #f8fafc;
+    opacity: 0.6;
+  }
+
+  // Сегодняшний день (акцентное выделение)
+  &--today {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 2px rgba(131, 152, 202, 0.3), 0 8px 24px rgba(131, 152, 202, 0.15);
+    background: linear-gradient(180deg, rgba(131, 152, 202, 0.06) 0%, #ffffff 40%);
+
+    .calendar-day__number {
+      background-color: $color-primary;
+      color: #ffffff;
+    }
+  }
+
+  // Шапка карточки дня
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(219, 228, 240, 0.6);
+    flex-shrink: 0;
+  }
+
+  &__date-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  // Число месяца
+  &__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    color: $color-text;
+    transition: all 0.2s ease;
+  }
+
+  // День недели
+  &__weekday {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $color-text-muted;
+    text-transform: capitalize;
+
+    &--weekend {
+      color: $color-accent;
+    }
+  }
+
+  // Счетчик заданий / бейдж
+  &__badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background-color: rgba(131, 152, 202, 0.15);
+    color: #4b6296;
+
+    &--today {
+      background-color: rgba(224, 122, 95, 0.15);
+      color: $color-accent;
+    }
+  }
+
+  // Контейнер списка ДЗ со скроллом при необходимости
+  &__tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 3px;
+
+    // Стилизация тонкого скроллбара
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  }
+
+  // Состояние: нет заданий
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #94a3b8;
+    font-size: 0.875rem;
+    text-align: center;
+    gap: 6px;
+    user-select: none;
+
+    svg {
+      width: 28px;
+      height: 28px;
+      opacity: 0.5;
+    }
+  }
+}
+
+// Карточка одного домашнего задания (внутри карточки дня)
+.task-item {
+  background-color: #f7f9fc;
+  border-radius: 12px;
+  padding: 8px 10px;
+  border-left: 3.5px solid $color-primary;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    background-color: #eef2f8;
+    transform: translateX(2px);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  &__subject {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  &__time {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 500;
+  }
+
+  &__title {
+    font-size: 0.8125rem;
+    color: $color-text;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  // Цветовые вариации предметов для ДЗ
+  &--math {
+    border-left-color: #5c78b6;
+
+    .task-item__subject {
+      color: #5c78b6;
+    }
+  }
+
+  &--rus {
+    border-left-color: #e07a5f;
+
+    .task-item__subject {
+      color: #e07a5f;
+    }
+  }
+
+  &--physics {
+    border-left-color: #3b82f6;
+
+    .task-item__subject {
+      color: #3b82f6;
+    }
+  }
+
+  &--chem {
+    border-left-color: #10b981;
+
+    .task-item__subject {
+      color: #10b981;
+    }
+  }
+
+  &--bio {
+    border-left-color: #16a34a;
+
+    .task-item__subject {
+      color: #16a34a;
+    }
+  }
+
+  &--it {
+    border-left-color: #8b5cf6;
+
+    .task-item__subject {
+      color: #8b5cf6;
+    }
+  }
+
+  &--hist {
+    border-left-color: #d97706;
+
+    .task-item__subject {
+      color: #d97706;
+    }
+  }
+
+  &--eng {
+    border-left-color: #0284c7;
+
+    .task-item__subject {
+      color: #0284c7;
+    }
+  }
+
+  &--lit {
+    border-left-color: #e11d48;
+
+    .task-item__subject {
+      color: #e11d48;
+    }
+  }
+
+  &--geom {
+    border-left-color: #6366f1;
+
+    .task-item__subject {
+      color: #6366f1;
+    }
+  }
+}
