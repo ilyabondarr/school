@@ -1,0 +1,291 @@
+// ==========================================================================
+// СТИЛИ ОКНА АВТОРИЗАЦИИ (Крупные блоки, увеличенный текст, динамичные SVG)
+// ==========================================================================
+
+@use "variables" as *;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: $color-bg;
+  color: $color-text;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+body.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+// Фоновый контейнер (увеличенная ширина)
+.auth-wrapper {
+  width: 100%;
+  max-width: 630px;
+  margin: 0 auto;
+}
+
+// Главная карточка (просторная, с крупными полями)
+.auth-card {
+  background-color: $color-card;
+  border: 1.5px solid $color-border;
+  border-radius: 28px;
+  padding: 48px 44px;
+  box-shadow: 0 20px 48px rgba(20, 33, 61, 0.08);
+  transition: box-shadow 0.25s ease;
+
+  @media (max-width: 560px) {
+    padding: 36px 24px;
+    border-radius: 22px;
+  }
+}
+
+// Шапка карточки (Логотип и заголовки)
+.auth-header {
+  text-align: center;
+  margin-bottom: 36px;
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    color: $color-primary;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 8px 18px rgba(131, 152, 202, 0.35));
+    transition: color 0.3s ease;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  }
+
+  &__title {
+    font-size: 2rem; // 32px
+    font-weight: 800;
+    color: $color-text;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 1.0625rem; // 17px - крупный читаемый текст
+    color: $color-text-muted;
+    line-height: 1.55;
+  }
+}
+
+// Поля формы
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.form-label {
+  font-size: 1rem; // 16px
+  font-weight: 700;
+  color: $color-text;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &:focus-within {
+    .input-leading-icon {
+      color: $color-primary;
+    }
+  }
+}
+
+// Иконка внутри инпута слева
+.input-leading-icon {
+  position: absolute;
+  left: 18px;
+  width: 22px;
+  height: 22px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: color 0.2s ease;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.form-input {
+  width: 100%;
+  height: 58px; // Крупный удобный инпут
+  padding: 0 20px 0 52px; // Отступ под левую иконку
+  font-size: 1.0625rem; // 17px
+  font-family: inherit;
+  color: $color-text;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+
+  &:focus {
+    border: none;
+    box-shadow: 0 0 0 2px rgba(131, 152, 202, 0.25);
+  }
+
+  &.has-toggle {
+    padding-right: 56px;
+  }
+}
+
+// Кнопка показа пароля (глаз)
+.password-toggle-btn {
+  position: absolute;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  user-select: none;
+
+  &:hover {
+    color: $color-primary;
+    background-color: rgba(131, 152, 202, 0.12);
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+// Дополнительные опции (Запомнить)
+.auth-options {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem; // 15.5px
+  color: $color-text-muted;
+  cursor: pointer;
+  user-select: none;
+
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: $color-primary;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+}
+
+// Большая кнопка входа
+.btn-submit {
+  width: 100%;
+  height: 60px; // Крупная кнопка
+  background-color: $color-primary;
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.125rem; // 18px
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  transition: all 0.2s ease;
+  margin-top: 6px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    background-color: $color-primary-hover;
+    box-shadow: 0 10px 10px rgba(131, 152, 202, 0.5);
+    transform: translateY(-2px);
+
+    svg {
+      transform: translateX(4px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 16px rgba(131, 152, 202, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Подвал карточки (Помощь куратора)
+.auth-footer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1.5px solid $color-border;
+  text-align: center;
+  font-size: 0.9375rem; // 15px - крупный и четкий
+  color: $color-text-muted;
+  line-height: 1.6;
+
+  a {
+    color: $color-primary;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,220 @@
+// ==========================================================================
+// СТИЛИ ГЛАВНОЙ СТРАНИЦЫ С ПРЕДМЕТАМИ
+// ==========================================================================
+
+@use "variables" as *;
+
+.subjects-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+
+  @media (max-width: 768px) {
+    padding: 24px 16px 40px;
+  }
+}
+
+// Шапка раздела с предметами
+.subjects-header {
+  margin-bottom: 36px;
+  text-align: left;
+
+  @media (max-width: 600px) {
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    font-size: 2.25rem; // 36px
+    font-weight: 800;
+    color: $color-text;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 8px;
+
+    @media (max-width: 600px) {
+      font-size: 1.75rem;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.0625rem;
+    color: $color-text-muted;
+    line-height: 1.5;
+  }
+}
+
+// Сетка карточек предметов
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+// Простая, полностью ссылочная карточка предмета
+.subject-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: $color-card;
+  border: 1.5px solid $color-border;
+  border-radius: 24px;
+  padding: 28px 24px;
+  text-decoration: none;
+  color: $color-text;
+  box-shadow: 0 4px 16px rgba(20, 33, 61, 0.03);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  cursor: pointer;
+  position: relative;
+  min-height: 180px;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($color-primary, 0.5);
+    box-shadow: 0 16px 36px rgba(20, 33, 61, 0.08);
+
+    .subject-card__icon {
+      transform: scale(1.06);
+    }
+
+    .subject-card__arrow {
+      transform: translateX(4px);
+      color: $color-primary;
+    }
+  }
+
+  &:active {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(20, 33, 61, 0.06);
+  }
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  // Иконка предмета
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background-color: rgba(131, 152, 202, 0.12);
+    color: $color-primary;
+    transition: transform 0.22s ease, background-color 0.22s ease;
+    flex-shrink: 0;
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    // Цветовые модификаторы для разнообразия предметов
+    &--math {
+      background-color: rgba(131, 152, 202, 0.14);
+      color: #5c78b6;
+    }
+
+    &--rus {
+      background-color: rgba(224, 122, 95, 0.14);
+      color: #e07a5f;
+    }
+
+    &--physics {
+      background-color: rgba(59, 130, 246, 0.14);
+      color: #3b82f6;
+    }
+
+    &--chem {
+      background-color: rgba(16, 185, 129, 0.14);
+      color: #10b981;
+    }
+
+    &--bio {
+      background-color: rgba(34, 197, 94, 0.14);
+      color: #16a34a;
+    }
+
+    &--it {
+      background-color: rgba(139, 92, 246, 0.14);
+      color: #8b5cf6;
+    }
+
+    &--hist {
+      background-color: rgba(245, 158, 11, 0.14);
+      color: #d97706;
+    }
+
+    &--soc {
+      background-color: rgba(236, 72, 153, 0.14);
+      color: #db2777;
+    }
+
+    &--eng {
+      background-color: rgba(14, 165, 233, 0.14);
+      color: #0284c7;
+    }
+
+    &--geo {
+      background-color: rgba(20, 184, 166, 0.14);
+      color: #0d9488;
+    }
+
+    &--lit {
+      background-color: rgba(244, 63, 94, 0.14);
+      color: #e11d48;
+    }
+
+    &--geom {
+      background-color: rgba(99, 102, 241, 0.14);
+      color: #6366f1;
+    }
+  }
+
+  // Стрелочка перехода
+  &__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: #94a3b8;
+    transition: transform 0.22s ease, color 0.22s ease;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  // Название предмета
+  &__title {
+    font-size: 1.25rem; // 20px
+    font-weight: 700;
+    color: $color-text;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  // Дополнительная подпись / описание
+  &__meta {
+    font-size: 0.9375rem;
+    color: $color-text-muted;
+    line-height: 1.4;
+  }
+}

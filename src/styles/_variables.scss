@@ -1,0 +1,54 @@
+// ==========================================================================
+// ПЕРЕМЕННЫЕ ЦВЕТОВ (Цветовая схема Nordic Soft)
+// ==========================================================================
+$color-primary: #8398ca;        // Базовый мягкий синий / васильковый
+$color-primary-hover: #6f86bf;  // Цвет при наведении
+$color-accent: #e07a5f;         // Теплый терракотовый акцент
+$color-accent-hover: #cf684d;
+
+$color-dark: #14213d;           // Темный оттенок
+$color-text: #14213d;           // Основной текст
+$color-text-muted: #576574;     // Приглушенный текст
+$color-text-light: #f8fafc;     // Светлый текст
+
+$color-bg: #f2f5fa;             // Фон страницы
+$color-card: #ffffff;           // Фон карточек
+$color-border: #dbe4f0;         // Цвет границ
+
+// ==========================================================================
+// ПЕРЕМЕННЫЕ РАЗМЕРОВ ШРИФТОВ
+// ==========================================================================
+$font-size-xs: 0.75rem;         // 12px
+$font-size-sm: 0.875rem;        // 14px
+$font-size-base: 1rem;          // 16px
+$font-size-md: 1.125rem;        // 18px
+$font-size-lg: 1.25rem;         // 20px
+$font-size-xl: 1.5rem;          // 24px
+$font-size-2xl: 2rem;           // 32px
+$font-size-3xl: 2.5rem;         // 40px
+$font-size-4xl: 3rem;           // 48px
+
+// CSS Переменные для доступа в рантайме
+:root {
+  --color-primary: #{$color-primary};
+  --color-primary-hover: #{$color-primary-hover};
+  --color-accent: #{$color-accent};
+  --color-accent-hover: #{$color-accent-hover};
+  --color-dark: #{$color-dark};
+  --color-text: #{$color-text};
+  --color-text-muted: #{$color-text-muted};
+  --color-text-light: #{$color-text-light};
+  --color-bg: #{$color-bg};
+  --color-card: #{$color-card};
+  --color-border: #{$color-border};
+
+  --font-size-xs: #{$font-size-xs};
+  --font-size-sm: #{$font-size-sm};
+  --font-size-base: #{$font-size-base};
+  --font-size-md: #{$font-size-md};
+  --font-size-lg: #{$font-size-lg};
+  --font-size-xl: #{$font-size-xl};
+  --font-size-2xl: #{$font-size-2xl};
+  --font-size-3xl: #{$font-size-3xl};
+  --font-size-4xl: #{$font-size-4xl};
+}
